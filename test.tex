@@ -31,9 +31,46 @@
 \usepackage{pxjahyper} % hyperrefの日本語文字化け対策
 \begin{document}
 
-\title{テスト文書}
-\author{一ノ瀬}
+\title{天体物理学第五回}
+\author{学籍番号:22B20817 名前:小武龍斗}
 \date{\today}
 \maketitle
-
+\section{問題}
+問1等方的な放射場を含む箱の中で、壁に及ぼされる放射圧 $P_{\nu}$：$$P_{\nu}=\frac{2}{c}\int_{2\pi}I_{\nu}\cos^{2}\theta d\Omega=\frac{2}{c}\int_{0}^{\pi}I_{\nu}\cos^{2}\theta(2\pi \sin \theta d\theta)$$と、放射エネルギー密度 $u_{\nu}$ の間には以下の関係がある。これを証明せよ。\\
+$$p_{\nu}=u_{\nu}/3 \quad (5.15)$$問2一様な輝度 $B$ と半径 $R$ を持つ球の中心から距離 $r$ にある点Pにおいて、放射フラックス（放射束） $F(r)$ が以下の式(5.16)で与えられることを示せ。\\
+$$F(r)=\pi B\left(\frac{R}{r}\right)^{2} \quad (5.16)$$
+\section{解答}
+問1\\
+エネルギー密度は全立体角にわたる光度の積分を$c$で割ったものであるから、次のように書くことが出来る。
+\begin{align}
+u_{\nu}=\frac{1}{c}\int_{4\pi}I_{\nu}d\Omega&=\frac{1}{c}\int_{0}^{\pi}I_{\nu}(2\pi \sin \theta d\theta)\\
+&=\frac{2\pi I_{\nu}}{c}\int_{0}^{\pi}\sin \theta d\theta \\
+&=\frac{4\pi I_{\nu}}{c}
+\end{align}
+一方、放射圧は問題文の通りであるから、変形を行うと次のようになる。
+\begin{align}
+    P_{\nu}&=\frac{2}{c}\int_{0}^{\pi}I_{\nu}\cos^{2}\theta(2\pi \sin \theta d\theta)\\
+    &=\frac{4\pi I_{\nu}}{c}\int_{0}^{\pi}\cos^{2}\theta \sin \theta d\theta \\
+    &=\frac{4\pi I_{\nu}}{c}\left[-\frac{\cos^{3}\theta}{3}\right]_{0}^{\pi} \\
+    &=\frac{8\pi I_{\nu}}{3c}
+\end{align}
+したがって、(4)と(8)より、$$P_{\nu}=\frac{2u_{\nu}}{3}$$が成り立ち問題文の様にはならなかった。\\
+問2\\
+球の中心から距離$r$にある点Pにおける放射フラックス$F(r)$は、点Pに入射する光度の積分を行うことで求められる。\\
+ここで、点Pに入射する光度は、球の見かけの角半径$\theta$を用いて、$I_{\nu}\cos \theta d\Omega$と表される。\\
+したがって、放射フラックス$F(r)$は次のように表される。$B$は輝度であり、定数である。
+\begin{align}
+F(r)&=\int B\cos \theta d\Omega \\
+&=\int_{0}^{2\pi}\int_{0}^{\theta}B \cos \theta \sin \theta d\theta d\phi \\
+&=2\pi B\int_{0}^{\theta}\cos \theta \sin \theta d\theta \\
+&=2\pi B\left[\frac{\sin^{2}\theta}{2}\right]_{0}^{\theta} \\
+&=\pi B\sin^{2}\theta
+\end{align}
+ここで、球の見かけの角半径$\theta$は、$\sin \theta =\frac{R}{r}$で与えられる。\\
+したがって、(14)に代入すると、次のようになる。
+\begin{align}
+F(r)&=\pi B\left(\frac{R}{r}\right)^{2} \\
+&=\pi B\left(\frac{R}{r}\right)^{2}
+\end{align}
+よって、問題文の式(5.16)が成り立つことが示された。
 \end{document}
